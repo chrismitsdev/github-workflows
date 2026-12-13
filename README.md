@@ -1,6 +1,28 @@
 # github-workflows
 
-Standalone GitHub Actions workflows for personal projects.
+Standalone and reusable GitHub Actions workflows for personal projects.
+
+## check.yaml (reusable)
+Runs `pnpm check` on a clean `pnpm install --frozen-lockfile`. Each site calls it, so Renovate pull requests are checked by typecheck, lint and tests before they automerge, not only by the Vercel build. It also catches a broken lockfile before Vercel does.
+
+Call it from a repo's `.github/workflows/ci.yaml`:
+
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    uses: chrismitsdev/github-workflows/.github/workflows/check.yaml@main
+```
+
+The status check is reported as `ci / check`. Add that to the repo's required checks in `main`'s branch protection.
+
+Node is pinned in the workflow and kept current by Renovate. pnpm comes from the repo's `packageManager` field. The check must pass without secrets: there are no `.env` files in CI, just as there's no Redis locally.
 
 ## cleanup-vercel-deployment.yaml
 Keeps Vercel from piling up preview deployments for Renovate branches that no longer exist.  
