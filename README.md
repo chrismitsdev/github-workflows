@@ -25,11 +25,11 @@ The status check is reported as `ci / check`. Add that to the repo's required ch
 Node is pinned in the workflow and kept current by Renovate. pnpm comes from the repo's `packageManager` field. The check must pass without secrets: there are no `.env` files in CI, just as there's no Redis locally.
 
 ## cleanup-vercel-deployment.yaml
-Keeps Vercel from piling up preview deployments for Renovate branches that no longer exist.  
+Keeps Vercel from piling up preview deployments for branches that no longer exist (Renovate's and your own, once a PR is merged and its branch deleted).  
 It runs twice daily at 03:23 and 15:23 UTC (GitHub scheduled runs can be delayed or dropped, so the second run is a safety net), or manually from the Actions tab with an optional `dry_run` input that only logs what it would delete. 
 
 ### How it works
-1. Pages through the Vercel team's deployments (up to 20 pages of 100) and keeps only non-production deployments built from branches starting with `renovate/` that have GitHub repo metadata. A `WARN` line is logged if the page cap is hit and older deployments went unchecked.
+1. Pages through the Vercel team's deployments (up to 20 pages of 100) and keeps only non-production deployments (no custom environments) built from a git branch that have GitHub repo metadata. A `WARN` line is logged if the page cap is hit and older deployments went unchecked.
 2. For each unique repo and branch pair, asks the GitHub API (using a read-only token) whether the repo is readable and whether the branch still exists.
 3. Acts on the result:
    - Repo not readable: skipped.
