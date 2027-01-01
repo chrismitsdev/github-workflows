@@ -43,13 +43,13 @@ A failed delete doesn't stop the rest of the run, but the job exits with an erro
 | Type     | Name             | Purpose |
 | -------- | ---------------- | ------- |
 | Secret   | `VERCEL_TOKEN`   | Vercel token scoped to the team |
-| Secret   | `GH_READ_TOKEN`  | Fine-grained PAT with `Contents: read` on every repo deployed to Vercel (expires Jan 8 2027) |
+| Secret   | `GH_READ_TOKEN`  | Fine-grained PAT with `Contents: read` on every repo deployed to Vercel (no expiration date) |
 | Variable | `VERCEL_TEAM_ID` | Vercel team ID (`team_...`) |
 
 ### Notes
 - Scheduled runs delete for real. Manual runs default to `dry_run: true`.
 - The run aborts immediately if `VERCEL_TOKEN` or `VERCEL_TEAM_ID` is missing.
-- If `GH_READ_TOKEN` expires or loses access, repos show up as `SKIP` and nothing is deleted.
+- If `GH_READ_TOKEN` is revoked or loses access, repos show up as `SKIP` and nothing is deleted.
 
 ## prune-vercel-deployments.yaml
 Keeps only the most recent Vercel deployments: the last 3 production deployments per project and the last preview deployment per branch.  
